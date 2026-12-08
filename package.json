@@ -1,0 +1,24 @@
+{
+  "name": "ai-business-operations-platform",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Multi-agent AI business operations platform. Week 1 is the LLM API module. Week 2 adds tool calling.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,green \"npm run dev -w @aibop/llm-api\" \"npm run dev -w @aibop/web\"",
+    "dev:api": "npm run dev -w @aibop/llm-api",
+    "dev:web": "npm run dev -w @aibop/web",
+    "test": "npm run test -w @aibop/llm-core && npm run test -w @aibop/tools-core && npm run test -w @aibop/llm-api",
+    "typecheck": "npm run typecheck -w @aibop/llm-core && npm run typecheck -w @aibop/tools-core && npm run typecheck -w @aibop/llm-api && npm run typecheck -w @aibop/web",
+    "start:api": "npm run start -w @aibop/llm-api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@aibop/llm-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable LLM service: providers, prompts, streaming, history, structured output, usage, and retries.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "openai": "^6.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

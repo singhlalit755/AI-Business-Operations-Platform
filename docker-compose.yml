@@ -1,0 +1,22 @@
+services:
+  llm-api:
+    build:
+      context: .
+      dockerfile: apps/llm-api/Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: "4000"
+      DATA_DIR: /data
+      STORE: file
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DEFAULT_PROVIDER: ${DEFAULT_PROVIDER:-}
+      API_KEY: ${API_KEY:-}
+      TOOL_PERMISSIONS: ${TOOL_PERMISSIONS:-}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+    volumes:
+      - llm-data:/data
+
+volumes:
+  llm-data:
